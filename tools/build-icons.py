@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the 中文 Reader PNG icons (no third-party dependencies)."""
+"""Generate the Chinese Lens PNG icons (no third-party dependencies)."""
 import struct
 import zlib
 from pathlib import Path
