@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chinese Lens</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <img class="logo" src="../../icons/icon-48.png" alt="" width="38" height="38" />
+        <div class="titles">
+          <h1>Chinese Lens</h1>
+          <p>Read the web in Chinese</p>
+        </div>
+        <button class="icon-btn" id="openOptionsTop" title="Preferences" aria-label="Preferences">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Zm7.4-2.2.1-1.3-.1-1.3 2-1.5-1.9-3.3-2.3.8a7.5 7.5 0 0 0-2.2-1.3L14.6 3H9.4l-.4 2.4a7.5 7.5 0 0 0-2.2 1.3l-2.3-.8-1.9 3.3 2 1.5-.1 1.3.1 1.3-2 1.5 1.9 3.3 2.3-.8c.7.5 1.4.9 2.2 1.3l.4 2.4h5.2l.4-2.4c.8-.4 1.5-.8 2.2-1.3l2.3.8 1.9-3.3-2-1.5Z"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="unsupported" id="unsupported" hidden>
+        <div class="warn-icon">!</div>
+        <h2 id="unsupportedTitle">This page can’t be translated</h2>
+        <p id="unsupportedText">Chrome doesn’t allow extensions to read this kind of page.</p>
+        <button class="primary small" id="reloadBtn" hidden>Reload page</button>
+      </section>
+
+      <main id="main">
+        <section class="card hero">
+          <div class="status-line">
+            <span class="dot" id="statusDot"></span>
+            <span class="status" id="statusText">Checking page…</span>
+            <span class="engine" id="engineText"></span>
+          </div>
+          <div class="progress" id="progress" hidden><i></i></div>
+          <button class="primary" id="translateBtn" disabled>翻译此页 <span>Translate page</span></button>
+          <div class="hero-foot">
+            <label class="check">
+              <input type="checkbox" id="autoSite" />
+              <span>Auto-translate this site</span>
+            </label>
+            <button class="link" id="cancelBtn" hidden>Cancel</button>
+          </div>
+          <div class="notice" id="setupNotice" hidden>
+            <span>Using cloud translation.</span>
+            <button class="link" id="setupBtn">Set up on-device →</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <label class="switch-row" for="hoverToggle">
+            <span class="switch-copy">
+              <span class="label">Hover dictionary</span>
+              <span class="hint">Pinyin + English for any character</span>
+            </span>
+            <input class="switch" type="checkbox" id="hoverToggle" />
+          </label>
+          <div class="meta-row">
+            <span id="dictMeta">CC-CEDICT</span>
+            <button class="link" id="openOptions">Preferences</button>
+          </div>
+        </section>
+
+        <section class="card saved">
+          <div class="section-head">
+            <h2>Saved words <span class="pill" id="savedCount">0</span></h2>
+            <button class="link" id="exportBtn">Export CSV</button>
+          </div>
+          <ul class="saved-list" id="savedList"></ul>
+          <p class="empty" id="savedEmpty">Hover a word and press ☆ to keep it here.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Dictionary: CC-CEDICT · MDBG</span>
+        <a href="https://www.mdbg.net/chinese/dictionary" target="_blank" rel="noopener noreferrer">mdbg.net ↗</a>
+      </footer>
+    </div>
+    <script src="../shared/common.js"></script>
+    <script src="./popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "name": "Chinese Lens — Translate & Hover Dictionary",
+  "short_name": "Chinese Lens",
+  "version": "0.1.0",
+  "description": "Translate any page into Simplified Chinese, then hover any character or phrase for pinyin and English definitions from CC-CEDICT (MDBG).",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Chinese Lens",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "offscreen",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.mymemory.translated.net/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/shared/common.js",
+        "src/shared/dict-core.js",
+        "src/content/translate.js",
+        "src/content/hover.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["data/dict/*", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "toggle-translation": {
+      "suggested_key": { "default": "Alt+T" },
+      "description": "Translate or restore the current page"
+    },
+    "toggle-hover": {
+      "suggested_key": { "default": "Alt+H" },
+      "description": "Turn the hover dictionary on or off"
+    }
+  }
+}

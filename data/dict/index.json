@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "source": "CC-CEDICT",
+  "sourceUrl": "https://www.mdbg.net/chinese/dictionary?page=cc-cedict",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "attribution": "Dictionary data from CC-CEDICT, published by MDBG (mdbg.net).",
+  "generatedAt": "2026-12-12T13:22:53.386Z",
+  "sourceHash": "70c9e123cfe25a98",
+  "lines": 125606,
+  "headwords": 121800,
+  "senses": 125452,
+  "keys": 121743,
+  "maxKeyLength": 12,
+  "longestHeadword": 19,
+  "buckets": 256
+}

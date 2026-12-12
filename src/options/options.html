@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chinese Lens — Preferences</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <img src="../../icons/icon-48.png" width="34" height="34" alt="" class="logo" />
+        <div class="brand">
+          <h1>Chinese Lens</h1>
+          <p>Preferences</p>
+        </div>
+        <nav class="toc">
+          <a href="#on-device">On-device</a>
+          <a href="#translation">Translation</a>
+          <a href="#hover">Hover</a>
+          <a href="#saved">Saved words</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="intro">
+        <h2>Read the web in Simplified Chinese</h2>
+        <p>
+          Translate pages into 简体中文, then hover any character or phrase for pinyin and English
+          definitions. Dictionary data is CC-CEDICT — the same open dictionary used by MDBG — bundled
+          inside the extension, so lookups work offline.
+        </p>
+      </section>
+
+      <!-- On-device setup -->
+      <section class="card" id="on-device">
+        <div class="card-head">
+          <div>
+            <h3>On-device translation</h3>
+            <p class="sub">Private, free, and works offline after a one-time download.</p>
+          </div>
+          <span class="badge" id="builtinBadge">Checking…</span>
+        </div>
+
+        <div class="engine-panel">
+          <div class="field-row">
+            <label class="field">
+              <span class="field-label">Translate from</span>
+              <select id="setupSource"></select>
+            </label>
+            <div class="field static">
+              <span class="field-label">Into</span>
+              <div class="static-value">简体中文 · Simplified Chinese</div>
+            </div>
+            <button class="btn primary" id="downloadPack">Download language pack</button>
+          </div>
+          <div class="pack-progress" id="packProgress" hidden><i></i></div>
+          <p class="status-note" id="packStatus">
+            Chrome’s built-in translator runs locally. The language pack is downloaded once from Google and then works offline.
+          </p>
+          <p class="status-note warn" id="packUnsupported" hidden>
+            On-device translation needs Chrome 138 or newer on desktop. You can still use the MyMemory cloud fallback below.
+          </p>
+        </div>
+      </section>
+
+      <!-- Translation -->
+      <section class="card" id="translation">
+        <div class="card-head">
+          <div>
+            <h3>Translation engine</h3>
+            <p class="sub">Choose how page text is translated.</p>
+          </div>
+        </div>
+
+        <div class="radio-list" id="engineList">
+          <label class="radio-card">
+            <input type="radio" name="engine" value="auto" />
+            <span class="radio-copy">
+              <span class="radio-title">Automatic <span class="recommend">Recommended</span></span>
+              <span class="radio-desc">Use on-device translation when ready, otherwise fall back to the free MyMemory cloud service.</span>
+            </span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="engine" value="builtin" />
+            <span class="radio-copy">
+              <span class="radio-title">On-device only</span>
+              <span class="radio-desc">Never sends page text to a server. Requires the language pack above.</span>
+            </span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="engine" value="mymemory" />
+            <span class="radio-copy">
+              <span class="radio-title">MyMemory cloud</span>
+              <span class="radio-desc">Free public API with a daily quota. Page text is sent to mymemory.translated.net.</span>
+            </span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="engine" value="custom" />
+            <span class="radio-copy">
+              <span class="radio-title">Custom endpoint</span>
+              <span class="radio-desc">A LibreTranslate-compatible server you control.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field-row wrap">
+          <label class="field">
+            <span class="field-label">Source language</span>
+            <select id="sourceLang">
+              <option value="auto">Auto-detect</option>
+              <option value="en">English</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="it">Italian</option>
+              <option value="pt">Portuguese</option>
+              <option value="nl">Dutch</option>
+              <option value="sv">Swedish</option>
+              <option value="da">Danish</option>
+              <option value="no">Norwegian</option>
+              <option value="fi">Finnish</option>
+              <option value="pl">Polish</option>
+              <option value="cs">Czech</option>
+              <option value="sk">Slovak</option>
+              <option value="sl">Slovenian</option>
+              <option value="hr">Croatian</option>
+              <option value="ro">Romanian</option>
+              <option value="hu">Hungarian</option>
+              <option value="el">Greek</option>
+              <option value="bg">Bulgarian</option>
+              <option value="ru">Russian</option>
+              <option value="uk">Ukrainian</option>
+              <option value="lt">Lithuanian</option>
+              <option value="tr">Turkish</option>
+              <option value="ar">Arabic</option>
+              <option value="he">Hebrew</option>
+              <option value="hi">Hindi</option>
+              <option value="bn">Bengali</option>
+              <option value="mr">Marathi</option>
+              <option value="ta">Tamil</option>
+              <option value="te">Telugu</option>
+              <option value="kn">Kannada</option>
+              <option value="th">Thai</option>
+              <option value="vi">Vietnamese</option>
+              <option value="id">Indonesian</option>
+              <option value="ja">Japanese</option>
+              <option value="ko">Korean</option>
+              <option value="zh-Hant">Chinese (Traditional)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="endpoint-box">
+          <label class="field grow">
+            <span class="field-label">Custom endpoint URL</span>
+            <input type="url" id="customEndpoint" placeholder="https://libretranslate.example.com/translate" spellcheck="false" />
+          </label>
+          <div class="endpoint-actions">
+            <button class="btn" id="testEndpoint">Save &amp; test</button>
+          </div>
+          <p class="status-note" id="endpointStatus">Accepts a LibreTranslate-compatible JSON API.</p>
+        </div>
+
+        <label class="switch-row">
+          <span class="switch-copy">
+            <span class="label">Auto-translate every page</span>
+            <span class="hint">Off by default. You can also enable it per site from the popup.</span>
+          </span>
+          <input class="switch" type="checkbox" id="autoTranslate" />
+        </label>
+
+        <div class="sites">
+          <div class="sites-head">
+            <span class="field-label">Sites that auto-translate</span>
+            <span class="count" id="autoSitesCount">0</span>
+          </div>
+          <div class="chips" id="autoSitesList"></div>
+          <div class="add-site">
+            <input type="text" id="newSite" placeholder="example.com" spellcheck="false" />
+            <button class="btn small" id="addSite">Add site</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hover dictionary -->
+      <section class="card" id="hover">
+        <div class="card-head">
+          <div>
+            <h3>Hover dictionary</h3>
+            <p class="sub">Paint the cursor over Chinese text. Longest dictionary match wins.</p>
+          </div>
+          <label class="switch-row compact">
+            <input class="switch" type="checkbox" id="hoverEnabled" />
+          </label>
+        </div>
+
+        <div class="field-row wrap">
+          <label class="field">
+            <span class="field-label">Lookup mode</span>
+            <select id="lookupMode">
+              <option value="word">Whole words and phrases</option>
+              <option value="character">Single characters only</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Hover delay <output id="hoverDelayOut">140 ms</output></span>
+            <input type="range" id="hoverDelay" min="0" max="600" step="20" />
+          </label>
+        </div>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="showTraditional" /><span>Show traditional characters</span></label>
+          <label class="check"><input type="checkbox" id="charBreakdown" /><span>Show character-by-character breakdown</span></label>
+          <label class="check"><input type="checkbox" id="toneColors" /><span>Color pinyin by tone</span></label>
+        </div>
+
+        <p class="status-note">
+          Shortcuts: <kbd>Alt</kbd>+<kbd>T</kbd> translate/restore this page · <kbd>Alt</kbd>+<kbd>H</kbd> toggle the hover dictionary.
+          Right-click a selection to look it up.
+        </p>
+      </section>
+
+      <!-- Saved words -->
+      <section class="card" id="saved">
+        <div class="card-head">
+          <div>
+            <h3>Saved words</h3>
+            <p class="sub">Words you starred in the hover tooltip.</p>
+          </div>
+          <div class="head-actions">
+            <span class="badge" id="savedCount">0</span>
+            <button class="btn small" id="exportSaved">Export CSV</button>
+            <button class="btn small danger" id="clearSaved">Clear</button>
+          </div>
+        </div>
+        <ul class="saved-list" id="savedList"></ul>
+        <p class="empty" id="savedEmpty">No saved words yet. Hover a Chinese word on any page and click ☆.</p>
+      </section>
+
+      <!-- About -->
+      <section class="card" id="about">
+        <div class="card-head">
+          <div>
+            <h3>Dictionary &amp; data</h3>
+            <p class="sub">Bundled for offline lookups. No dictionary requests leave your browser.</p>
+          </div>
+        </div>
+        <dl class="meta-grid">
+          <div><dt>Dictionary</dt><dd id="dictName">CC-CEDICT</dd></div>
+          <div><dt>Headwords</dt><dd id="dictCount">—</dd></div>
+          <div><dt>Release</dt><dd id="dictDate">—</dd></div>
+          <div><dt>License</dt><dd><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></dd></div>
+        </dl>
+        <p class="status-note">
+          Dictionary data from <a href="https://www.mdbg.net/chinese/dictionary?page=cc-cedict" target="_blank" rel="noopener noreferrer">CC-CEDICT, published by MDBG</a>.
+          Translations use Chrome’s built-in translator or the service you choose. This extension is not affiliated with MDBG.
+        </p>
+        <p class="status-note tiny">
+          Hover dictionary format &amp; build: bundled CC-CEDICT shards. Version <span id="version">—</span>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Chinese Lens</span>
+      <span>Made for learners · 加油!</span>
+    </footer>
+
+    <script src="../shared/common.js"></script>
+    <script src="./options.js"></script>
+  </body>
+</html>

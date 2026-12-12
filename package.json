@@ -1,0 +1,19 @@
+{
+  "name": "chinese-lens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension: translate pages into Simplified Chinese and hover characters for CC-CEDICT pinyin and definitions.",
+  "scripts": {
+    "test": "node tests/dict.test.mjs && node tests/e2e.mjs",
+    "test:dict": "node tests/dict.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test:builtin": "node tests/builtin.mjs",
+    "test:api": "node tests/builtin-system.mjs",
+    "icons": "python3 tools/build-icons.py",
+    "data": "node tools/build-dict.mjs",
+    "zip": "bash tools/package.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

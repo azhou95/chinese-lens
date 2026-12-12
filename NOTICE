@@ -1,0 +1,34 @@
+Chinese Lens
+Copyright (c) 2026 Andrew Zhou
+
+Code license
+------------
+All source code, markup, styles, icons and scripts in this repository are
+licensed under the MIT License. See LICENSE.
+
+Dictionary data license
+-----------------------
+The dictionary shipped with Chinese Lens is derived from CC-CEDICT, published
+by MDBG:
+
+    https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+
+CC-CEDICT is licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC BY-SA 4.0):
+
+    https://creativecommons.org/licenses/by-sa/4.0/
+
+The following files are covered by CC BY-SA 4.0, not by the MIT License:
+
+    data/cedict_ts.u8.gz        raw CC-CEDICT download (2026-12-11)
+    data/dict/keys.txt          derived headword index
+    data/dict/index.json        derived shard metadata
+    data/dict/shard-*.json      derived dictionary entries
+
+The derived files were produced by tools/build-dict.mjs, which converts
+numbered pinyin to tone marks, splits entries into 256 shards, and builds a
+headword index. They remain derivative works of CC-CEDICT and are
+redistributed under CC BY-SA 4.0.
+
+If you redistribute Chinese Lens or a modified version of it, keep this
+attribution and the CC BY-SA 4.0 notice with the dictionary data.
